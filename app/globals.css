@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/500-italic.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+:root {
+  --paper: #f6f1e3;
+  --paper-raised: #fbf8ee;
+  --ink: #1b2430;
+  --ink-soft: #3a4453;
+  --graphite: #6b6459;
+  --redline: #a8402b;
+  --redline-soft: #c65a3f;
+  --approve: #2f6b4f;
+  --line: #ddd4bf;
+  --line-strong: #c8bc9d;
+  --stamp-yellow: #a3730f;
+  --focus-ring: #14213d;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-graphite: var(--graphite);
+  --color-redline: var(--redline);
+  --color-redline-soft: var(--redline-soft);
+  --color-approve: var(--approve);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-stamp-yellow: var(--stamp-yellow);
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-utility: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* Visible, deliberate focus ring — never suppressed. */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Ruled-paper margin line, used behind the draft textarea. */
+.ruled-margin {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    var(--line) 31px,
+    var(--line) 32px
+  );
+}
+
+.redline-strike {
+  text-decoration: line-through;
+  text-decoration-color: var(--graphite);
+  text-decoration-thickness: 1.5px;
+  color: var(--graphite);
+}
+
+.redline-ink {
+  text-decoration: underline;
+  text-decoration-color: var(--redline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  color: var(--redline);
+}
+
+@keyframes pen-scan {
+  0% { transform: translateX(-6%); opacity: 0.4; }
+  50% { transform: translateX(6%); opacity: 1; }
+  100% { transform: translateX(-6%); opacity: 0.4; }
+}
+
+.pen-scan {
+  animation: pen-scan 1.4s ease-in-out infinite;
+}
